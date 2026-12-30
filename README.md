@@ -17,6 +17,7 @@ Options for current network and available networks. Shows:
 - Network encryption protocol
 - Network access points (BSSID)
 - Access point Band (GHz), Channel, and Signal Strength
+- _*Some access points may show number of connected devices and channel busyness (depends on router's BSS Load settings)_
 
 ## Network Device Scanner
 
