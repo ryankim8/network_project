@@ -1,1 +1,22 @@
-small network project
+# Network project
+
+Small network project over winter break to learn about this stuff
+
+## Features
+1. Network Details
+2. Network Device Scanner
+3. Network Port Scanner
+4. DNS Query Logger
+5. ARP Spoofing Detector
+
+## Network Details
+
+Options for current network and available networks. Shows:
+- Network name (SSID)
+- Network authentication protocol
+- Network encryption protocol
+- Network access points (BSSID)
+- Access point Band (GHz), Channel, and Signal Strength
+
+## Network Device Scanner
+
