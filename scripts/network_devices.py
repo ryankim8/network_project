@@ -81,6 +81,4 @@ def menu():
             raise SystemExit
         else:
             print("Not an option!")
-    
-
 
