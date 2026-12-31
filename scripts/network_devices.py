@@ -82,3 +82,14 @@ def menu():
         else:
             print("Not an option!")
 
+
+# Note 1: The script is quite slow mainly because of get_name(), specifically gethostbyaddr()
+# and calling it on each ip/device. I can try to make it faster using threadpoolexecutor
+
+# Note 2: Thought about another feature I could add which was pinging some of the basic/default
+# ports of each device and seeing if there is a response, which would allow an educated guess
+# as to what device it is, like 9100 (printer) or 53 (router) but it took way too long
+
+# Note 3: Arping 3 times makes sure that devices aren't missed. Some devices like phones
+# can sleep their Wifi to save battery so 1 request may miss it. It's also possible that
+# devices may be temporarily busy or the broadcast is lost. 
