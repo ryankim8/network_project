@@ -4,7 +4,7 @@ import subprocess
 
 # Network Details
 def network_details(setting):
-    # Subprocess command for connected/current(interfaces) and available(networks)
+    # subprocess command for connected/current(interfaces) and available(networks)
     if setting == "current":
         command = ["netsh", "wlan", "show", "interfaces"]
     else:
