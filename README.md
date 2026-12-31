@@ -1,6 +1,6 @@
 # Network project
 
-Small network project over winter break to learn about this stuff
+Small network project over winter break to learn about this stuff. Not finished yet...
 
 ## Features
 1. Network Details
