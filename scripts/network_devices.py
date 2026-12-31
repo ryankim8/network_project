@@ -1,0 +1,65 @@
+import socket
+import psutil
+import ipaddress
+from scapy.all import arping, conf
+
+# Get IP & subnet mask then arp ping with scapy
+
+# Get IP
+def get_ip():
+    # Create an IPv4 UDP socket and set destination to google (8.8.8.8)
+    # Pointing to an outside address ensures machine uses Wifi IP
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    s.connect(("8.8.8.8", 80))
+    ip = s.getsockname()[0]
+    s.close()
+    return ip
+
+# Get subnet mask
+def get_mask(ip):
+    for addresses in psutil.net_if_addrs().values():
+        for address in addresses:
+            if address.address == ip:
+                return address.netmask
+
+# Get name of device using ip
+def get_name(ip):
+    try:
+        return socket.gethostbyaddr(ip)[0]
+    except OSError:
+        return "unknown"
+
+# Get maker of device, _get_manuf returns mac if maker is not in database by default
+def get_maker(mac):
+    if mac[1].lower() in "26ae":
+        return "private or random MAC"
+    maker = conf.manufdb._get_manuf(mac)
+    if maker.lower() == mac.lower():
+        return "unknown"
+    return maker
+
+# IP, mask, and all network IPs
+my_ip = get_ip()
+mask = get_mask(my_ip)
+network = ipaddress.ip_network(f"{my_ip}/{mask}", strict=False)
+
+# Running scapy arping 3 times to ensure most, if not all, devices are pinged
+devices = {}
+for attempt in range(3):
+    answered, _ = arping(str(network), verbose=0)
+    for _, reply in answered:
+        devices[reply.psrc] = reply.src
+    print("Scan", attempt + 1, "done")
+
+print("Devices found:", len(devices))
+
+print(f"{'#':<4}{'IP':<17}{'MAC':<19}{'Name':<30}Maker")
+
+for number, ip in enumerate(sorted(devices, key=ipaddress.ip_address), start=1):
+    mac = devices[ip]
+    maker = get_maker(mac)
+    name = get_name(ip)
+    print(f"{number:<4}{ip:<17}{mac:<19}{name[:28]:<30}{maker}")
+    
+
+
