@@ -12,11 +12,8 @@ Small network project over winter break to learn about this stuff
 ## Network Details
 
 Options for current network and available networks. Shows:
-- Network name (SSID)
-- Network authentication protocol
-- Network encryption protocol
-- Network access points (BSSID)
-- Access point Band (GHz), Channel, and Signal Strength
+- Network name (SSID), auth protocol, encryption protocol
+- Network access points (BSSID), Band (GHz), Channel, and Signal Strength
 - _*Some access points may show number of connected devices and channel busyness (depends on router's BSS Load settings)_
 
 ## Network Devices
