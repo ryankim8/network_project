@@ -38,28 +38,49 @@ def get_maker(mac):
         return "unknown"
     return maker
 
-# IP, mask, and all network IPs
-my_ip = get_ip()
-mask = get_mask(my_ip)
-network = ipaddress.ip_network(f"{my_ip}/{mask}", strict=False)
+def network_devices():
+    # IP, mask, and all network IPs
+    my_ip = get_ip()
+    mask = get_mask(my_ip)
+    network = ipaddress.ip_network(f"{my_ip}/{mask}", strict=False)
 
-# Running scapy arping 3 times to ensure most, if not all, devices are pinged
-devices = {}
-for attempt in range(3):
-    answered, _ = arping(str(network), verbose=0)
-    for _, reply in answered:
-        devices[reply.psrc] = reply.src
-    print("Scan", attempt + 1, "done")
+    # Running scapy arping 3 times to ensure most, if not all, devices are pinged
+    devices = {}
+    for attempt in range(3):
+        answered, _ = arping(str(network), verbose=0)
+        for _, reply in answered:
+            devices[reply.psrc] = reply.src
+        print("Scan", attempt + 1, "done")
 
-print("Devices found:", len(devices))
+    print("\nDevices found:", len(devices), "\n")
 
-print(f"{'#':<4}{'IP':<17}{'MAC':<19}{'Name':<30}Maker")
+    print(f"{'#':<4}{'IP':<17}{'MAC':<19}{'Name':<30}Maker")
 
-for number, ip in enumerate(sorted(devices, key=ipaddress.ip_address), start=1):
-    mac = devices[ip]
-    maker = get_maker(mac)
-    name = get_name(ip)
-    print(f"{number:<4}{ip:<17}{mac:<19}{name[:28]:<30}{maker}")
+    for number, ip in enumerate(sorted(devices, key=ipaddress.ip_address), start=1):
+        mac = devices[ip]
+        maker = get_maker(mac)
+        name = get_name(ip)
+        print(f"{number:<4}{ip:<17}{mac:<19}{name[:28]:<30}{maker}")
+
+def menu():
+
+    while True:
+        print("\n________Network Devices Options________\n")
+        print("1. Run Network Devices")
+        print("2. Go Back to Previous")
+        print("3. Quit")
+            
+        choice = input("Select an option (1-3): ")
+
+        if choice == "1":
+            print("\n___________Scanning Network____________\n")
+            network_devices()
+        elif choice == "2":
+            return
+        elif choice == "3":
+            raise SystemExit
+        else:
+            print("Not an option!")
     
 
 

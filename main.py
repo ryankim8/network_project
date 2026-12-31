@@ -15,7 +15,7 @@ while True:
     if choice == "1":
         network_details.menu()
     elif choice == "2":
-        print("Network Device Scanner being built")
+        network_devices.menu()
     elif choice == "3":
         print("Network Port Scanner being built")
     elif choice == "4":
