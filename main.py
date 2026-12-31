@@ -1,5 +1,6 @@
 # Prompt user for options
-import network_details
+import scripts.network_details as network_details
+import scripts.network_devices as network_devices
 
 while True:
     print("1. Network Connection Details")
@@ -25,4 +26,4 @@ while True:
         break
     else:
         print("Not an option!")
-    print("\n_____________Yay!_____________\n")
+    print("\n_____________Main Options_____________\n")
