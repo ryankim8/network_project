@@ -1,0 +1,9 @@
+# Python
+subprocess
+socket
+psutil
+ipaddress
+
+
+# Libraries
+scapy
