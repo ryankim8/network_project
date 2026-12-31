@@ -24,7 +24,7 @@ Options for current network and available networks. Shows:
 Scans the current network for devices using arping (Scapy)
 - Scans 3 times to make sure most, if not all, devices are found
 - Number of devices, IP, MAC, Name, and Maker of device
--_*Can be slow because arping 3 times + getting name of each device (May speed it up using threadpoolexecutor_
+- _*Can be slow because arping 3 times + getting name of each device (May speed it up using threadpoolexecutor)_
 
 ## Network Ports
 
