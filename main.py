@@ -1,6 +1,7 @@
 # Prompt user for options
 import scripts.network_details as network_details
 import scripts.network_devices as network_devices
+import scripts.network_ports as network_ports
 
 while True:
     print("1. Network Connection Details")
@@ -17,7 +18,7 @@ while True:
     elif choice == "2":
         network_devices.menu()
     elif choice == "3":
-        print("Network Port Scanner being built")
+        network_ports.menu()
     elif choice == "4":
         print("DNS Query Logger being built")
     elif choice == "5":
