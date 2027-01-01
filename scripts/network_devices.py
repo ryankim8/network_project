@@ -38,7 +38,7 @@ def get_maker(mac):
         return "unknown"
     return maker
 
-def network_devices():
+def find_devices():
     # IP, mask, and all network IPs
     my_ip = get_ip()
     mask = get_mask(my_ip)
@@ -51,9 +51,11 @@ def network_devices():
         for _, reply in answered:
             devices[reply.psrc] = reply.src
         print("Scan", attempt + 1, "done")
+    return devices
 
+def network_devices(show=True):
+    devices = find_devices()
     print("\nDevices found:", len(devices), "\n")
-
     print(f"{'#':<4}{'IP':<17}{'MAC':<19}{'Name':<30}Maker")
 
     for number, ip in enumerate(sorted(devices, key=ipaddress.ip_address), start=1):
