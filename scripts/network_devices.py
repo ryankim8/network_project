@@ -69,7 +69,7 @@ def menu():
     while True:
         print("\n________Network Devices Options________\n")
         print("1. Run Network Devices")
-        print("2. Go Back to Previous")
+        print("2. Go Back to Main")
         print("3. Quit")
             
         choice = input("Select an option (1-3): ")
