@@ -95,7 +95,7 @@ def menu():
         print("\n________Network Detail Options________\n")
         print("1. Current Network")
         print("2. Available Networks")
-        print("3. Go Back to Previous")
+        print("3. Go Back to Main")
         print("4. Quit")
             
         choice = input("Select an option (1-4): ")
