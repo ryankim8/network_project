@@ -2,10 +2,11 @@ import socket
 import psutil
 import ipaddress
 from scapy.all import arping, conf
+from concurrent.futures import ThreadPoolExecutor
 
 # Get IP & subnet mask then arp ping with scapy
 
-# Get IP
+# Get current device's IP
 def get_ip():
     # Create an IPv4 UDP socket and set destination to google (8.8.8.8)
     # Pointing to an outside address ensures machine uses Wifi IP
@@ -15,21 +16,27 @@ def get_ip():
     s.close()
     return ip
 
-# Get subnet mask
+# Get subnet mask of IP
 def get_mask(ip):
     for addresses in psutil.net_if_addrs().values():
         for address in addresses:
             if address.address == ip:
                 return address.netmask
 
-# Get name of device using ip
+# Get hostname for an IP
 def get_name(ip):
     try:
         return socket.gethostbyaddr(ip)[0]
     except OSError:
         return "unknown"
 
-# Get maker of device, _get_manuf returns mac if maker is not in database by default
+# ThreadPoolExector implementation
+def get_names(ips):
+    with ThreadPoolExecutor(max_workers=30) as pool:
+        return dict(zip(ips, pool.map(get_name, ips)))
+
+# Get maker of device with MAC address
+# _get_manuf returns mac if maker is not in database by default
 def get_maker(mac):
     if mac[1].lower() in "26ae":
         return "private or random MAC"
@@ -38,6 +45,7 @@ def get_maker(mac):
         return "unknown"
     return maker
 
+# Scans network with ARP and returns each device's IP and MAC
 def find_devices():
     # IP, mask, and all network IPs
     my_ip = get_ip()
@@ -53,17 +61,22 @@ def find_devices():
         print("Scan", attempt + 1, "done")
     return devices
 
+# Calls find_devices() and prints table of all devices
 def network_devices(show=True):
     devices = find_devices()
     print("\nDevices found:", len(devices), "\n")
     print(f"{'#':<4}{'IP':<17}{'MAC':<19}{'Name':<30}Maker")
 
-    for number, ip in enumerate(sorted(devices, key=ipaddress.ip_address), start=1):
+    ips = sorted(devices, key=ipaddress.ip_address)
+    names = get_names(ips)
+
+    for number, ip in enumerate(ips, start=1):
         mac = devices[ip]
         maker = get_maker(mac)
-        name = get_name(ip)
+        name = names[ip]
         print(f"{number:<4}{ip:<17}{mac:<19}{name[:28]:<30}{maker}")
 
+# Menu
 def menu():
 
     while True:
