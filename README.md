@@ -25,3 +25,6 @@ Scans the current network for devices using arping (Scapy)
 
 ## Network Ports
 
+Scanning devices on network for open ports. Options for specific devices or all devices.
+- Checking ~30 common/default ports per device with the corresponding label (EX: Port 53 (DNS))
+- ThreadPoolExecutor implemented so you don't have to wait ages for the script to try each port
