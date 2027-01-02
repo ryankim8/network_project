@@ -18,13 +18,15 @@ PORTS = { # Default/common ports to check
 
 # Port scanning specific devices, using functions from network_devices.py
 def get_devices():
-    #my_ip = network_devices.get_ip()
     devices = network_devices.find_devices()
+    ips = sorted(devices, key=ipaddress.ip_address)
+    names = network_devices.get_names(ips)
+
     lines = [f"{'#':<4}{'Name':<30}{'Maker':<25}{'IP':<17}{'MAC':<19}"]
-    for number, ip in enumerate(sorted(devices, key=ipaddress.ip_address), start=1):
+    for number, ip in enumerate(ips, start=1):
         mac = devices[ip]
         maker = network_devices.get_maker(mac)
-        name = network_devices.get_name(ip)
+        name = names[ip]
         lines.append(f"{number:<4}{name[:28]:<30}{maker[:23]:<25}{ip:<17}{mac:<19}")
     return lines
 
@@ -52,7 +54,7 @@ def scan_ports(name, ip):
                 print(f"     Port {port} open ({service})")
                 found_ports += 1
     if found_ports == 0:
-        print("     No open ports found in this list.")
+        print("     Ports blocks or no open ports found")
 
 # Option for scanning ports of all the devices on the network
 def scan_all():
@@ -143,3 +145,6 @@ def menu():
             raise SystemExit
         else:
             print("Not an option!")
+
+# Very likely that devices like PCS or laptops have the windows firewall, blocking
+# most connections by default, script will return no open ports found
