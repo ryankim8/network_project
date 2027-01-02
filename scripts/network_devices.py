@@ -30,7 +30,7 @@ def get_name(ip):
     except OSError:
         return "unknown"
 
-# ThreadPoolExector implementation
+# Lookup hostnames at once using threads
 def get_names(ips):
     with ThreadPoolExecutor(max_workers=30) as pool:
         return dict(zip(ips, pool.map(get_name, ips)))
@@ -55,14 +55,14 @@ def find_devices():
     # Running scapy arping 3 times to ensure most, if not all, devices are pinged
     devices = {}
     for attempt in range(3):
-        answered, _ = arping(str(network), verbose=0)
+        answered, _ = arping(str(network), timeout=1, verbose=0)
         for _, reply in answered:
             devices[reply.psrc] = reply.src
         print("Scan", attempt + 1, "done")
     return devices
 
 # Calls find_devices() and prints table of all devices
-def network_devices(show=True):
+def network_devices():
     devices = find_devices()
     print("\nDevices found:", len(devices), "\n")
     print(f"{'#':<4}{'IP':<17}{'MAC':<19}{'Name':<30}Maker")
@@ -100,10 +100,12 @@ def menu():
 
 # Note 1: The script is quite slow mainly because of get_name(), specifically gethostbyaddr()
 # and calling it on each ip/device. I can try to make it faster using threadpoolexecutor
+# *** Implemented Thread Pool Executor
 
 # Note 2: Thought about another feature I could add which was pinging some of the basic/default
 # ports of each device and seeing if there is a response, which would allow an educated guess
 # as to what device it is, like 9100 (printer) or 53 (router) but it took way too long
+# *** Implemented in network_ports
 
 # Note 3: Arping 3 times makes sure that devices aren't missed. Some devices like phones
 # can sleep their Wifi to save battery so 1 request may miss it. It's also possible that
