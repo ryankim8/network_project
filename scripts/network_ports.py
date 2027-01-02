@@ -121,7 +121,7 @@ def device_menu():
         else:
             print("Not an option!")
 
-# Main menu/options
+# Menu/options
 def menu():
     while True:
         print("\n________Port Scanner Options________\n")
